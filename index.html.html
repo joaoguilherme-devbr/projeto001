@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de dados do candidato</title>
+<style>
+  :root{--bg:#e9eef5;--card:#fff;--ink:#17202c;--mute:#5b6778;--line:#c9d2de;--acc:#1b5ec7;--err:#b42318;
+        --field:#fff;--btn:#1b5ec7;--ring:#9cc0f5;--ok:#1a7f4b;color-scheme:light;accent-color:var(--btn)}
+  :root[data-theme="dark"]{--bg:#0e141c;--card:#17202b;--ink:#e7ecf3;--mute:#9aa8ba;--line:#324052;--acc:#7fb0ff;--err:#ff8f86;
+        --field:#0f1620;--btn:#2d6ede;--ring:#3f6db5;--ok:#3ecf8e;color-scheme:dark}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--mute);margin:0 0 20px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 18px;padding:10px 0 0}
+  legend{font-weight:700;padding-right:10px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .f{grid-column:span 6}.h{grid-column:span 3}.t{grid-column:span 2}.q{grid-column:span 4}
+  @media(max-width:560px){.h,.t,.q{grid-column:span 6}}
+  label{display:block;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  input,select,textarea{width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink)}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--ring);border-color:var(--acc)}
+  .msg{display:block;min-height:1.1em;font-size:.8rem;color:var(--err);margin-top:2px}
+  input.bad{border-color:var(--err)}
+  input.ok{border-color:var(--ok)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  button{font:inherit;font-weight:600;padding:11px 18px;border-radius:6px;border:1px solid var(--acc);cursor:pointer}
+  .main{background:var(--btn);border-color:var(--btn);color:#fff}
+  .sec{background:var(--field);color:var(--acc)}
+.chk{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .chk label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0}
+  .chk input{width:auto}
+  textarea{resize:vertical;overflow:hidden}
+  .req::after{content:" *";color:var(--err);font-weight:700}
+  .rq{color:var(--err);font-weight:700}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  @media(max-width:560px){.skills{grid-template-columns:1fr}}
+  .sk{display:grid;grid-template-columns:1fr 140px 34px;gap:8px;align-items:center}
+  .skills label{margin:0;font-weight:500}
+  .mini{padding:6px 12px;font-size:.9rem;background:var(--field);color:var(--acc);border-radius:20px}
+  .mini:disabled{opacity:.45;cursor:not-allowed}
+  .mini.x{border-color:var(--line);color:var(--mute);padding:4px 10px}
+  .add{margin-top:12px}
+  .dica{font-size:.8rem;color:var(--mute);margin-left:10px}
+  .ico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--btn);color:#fff;margin-right:6px;font-weight:700;line-height:1}
+  .exp{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+  .exp-btns{margin-top:8px;text-align:right}
+  #aviso{margin:12px 0 0;color:var(--mute);font-size:.85rem}
+  #cab{display:none}
+  @media print{
+    :root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#17202c;--mute:#5b6778;--line:#c9d2de;--acc:#1b5ec7;--err:#b42318;--field:#fff}
+    body{background:#fff}main{padding:0}
+    form{border:0;padding:0}.btns,#aviso,.sub,h1{display:none}
+    #cab{display:block;margin-bottom:12px}
+    #cab h2{margin:0;font-size:1.4rem}#cab p{margin:0;color:var(--mute);font-size:.85rem}
+    .vazio,.mini,.dica,.exp-btns,.chk label:not(:has(input:checked)){display:none}
+    .req::after{content:""}
+    .exp{border:0;padding:0 0 10px;margin:0}
+    /* conhecimentos: caixinhas "Ferramenta – Nível", 3 por linha */
+    .skills{grid-template-columns:repeat(3,1fr);gap:8px}
+    .sk{display:flex;align-items:baseline;gap:6px;border:1px solid #999;border-radius:6px;padding:5px 8px;break-inside:avoid}
+    .sk.vazio{display:none}
+    .sk label{font-weight:600;white-space:nowrap}
+    .sk select,.sk input,.sk>span{display:none}
+    .sk.outra::before{content:attr(data-nome);font-weight:600}
+    .sk::after{content:"– " attr(data-nivel);color:#444;white-space:nowrap}
+    .msg{display:none}input,select,textarea{border:0;border-bottom:1px solid #999;border-radius:0;padding:4px 0;appearance:none;resize:none}
+  }
+</style>
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+</script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Ficha de dados do candidato</h1>
+    <button type="button" class="mini" id="tema" aria-label="Alternar entre modo claro e escuro"></button>
+  </div>
+  <p class="sub">Campos com <b class="rq">*</b> são obrigatórios. Os dados ficam só neste navegador e não são enviados a lugar nenhum. A tecla Enter avança para o próximo campo.</p>
+
+  <form id="ficha" novalidate>
+    <div id="cab"><h2>Ficha de dados do candidato</h2><p id="data-emissao"></p></div>
+
+    <fieldset><legend>Dados pessoais</legend>
+      <div class="grid">
+        <div class="f"><label for="nome" class="req">Nome completo</label><input id="nome" autocomplete="name" data-m="nome" data-v="nome"><span class="msg"></span></div>
+        <div class="h"><label for="nasc" class="req">Data de nascimento</label><input id="nasc" inputmode="numeric" placeholder="dd/mm/aaaa" data-m="data" data-v="data"><span class="msg"></span></div>
+        <div class="h"><label for="cpf" class="req">CPF</label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00" data-m="cpf" data-v="cpf"><span class="msg"></span></div>
+        <div class="h"><label for="tel" class="req">Telefone (WhatsApp)</label><input id="tel" type="tel" inputmode="numeric" placeholder="(21) 90000-0000" data-m="tel" data-v="tel"><span class="msg"></span></div>
+        <div class="h"><label for="email" class="req">E-mail</label><input id="email" type="email" placeholder="nome@exemplo.com" data-v="email"><span class="msg"></span></div>
+        <div class="h"><label for="cdi">Certificado de dispensa militar (CDI)</label><input id="cdi" data-m="cdi" placeholder="Número, se já tiver"><span class="msg"></span></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Endereço</legend>
+      <div class="grid">
+        <div class="t"><label for="cep" class="req">CEP</label><input id="cep" inputmode="numeric" placeholder="00000-000" data-m="cep" data-v="cep"><span class="msg"></span></div>
+        <div class="q"><label for="rua" class="req">Rua</label><input id="rua" data-v="obrig"><span class="msg"></span></div>
+        <div class="t"><label for="num" class="req">Número</label><input id="num" inputmode="numeric" data-m="num" data-v="obrig"><span class="msg"></span></div>
+        <div class="q"><label for="comp">Complemento (opcional)</label><input id="comp"><span class="msg"></span></div>
+        <div class="t"><label for="bairro" class="req">Bairro</label><input id="bairro" data-v="obrig"><span class="msg"></span></div>
+        <div class="q"><label for="cidade" class="req">Cidade</label><input id="cidade" data-v="obrig"><span class="msg"></span></div>
+        <div class="t"><label for="uf" class="req">UF</label><input id="uf" maxlength="2" data-m="uf" data-v="uf"><span class="msg"></span></div>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Formação</legend>
+      <div class="grid">
+        <div class="f"><label for="esc">Escolaridade</label>
+          <select id="esc"><option>Ensino Médio completo</option><option>Ensino Técnico completo</option><option>Ensino Superior em andamento</option><option>Ensino Superior completo</option></select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="vagas"><legend class="req">Vaga de interesse (escolha uma)</legend>
+      <div class="chk">
+        <label><input type="radio" name="vaga" value="Jovem Aprendiz">Jovem Aprendiz</label>
+        <label><input type="radio" name="vaga" value="Auxiliar Administrativo">Auxiliar Administrativo</label>
+        <label><input type="radio" name="vaga" value="Auxiliar de TI e Suporte">Auxiliar de TI e Suporte</label>
+        <label><input type="radio" name="vaga" value="Assistente de Dados e Automação">Assistente de Dados e Automação</label>
+      </div>
+      <span class="msg" id="msg-vaga"></span>
+    </fieldset>
+
+    <fieldset><legend>Conhecimentos técnicos</legend>
+      <div class="skills" id="skills"></div>
+      <button type="button" class="mini add" id="add-outra"><span class="ico">+</span>Adicionar outra ferramenta</button><span class="dica" id="dica-outra"></span>
+    </fieldset>
+
+    <fieldset id="fs-exp"><legend>Experiência profissional (opcional)</legend>
+      <div id="exps"></div>
+      <button type="button" class="mini add" id="add-exp"><span class="ico">+</span>Adicionar experiência</button><span class="dica" id="dica-exp"></span>
+    </fieldset>
+
+    <div class="btns">
+      <button type="button" class="main" id="pdf">Baixar PDF</button>
+      <button type="button" class="sec" id="limpar">Limpar campos</button>
+    </div>
+    <p id="aviso">No PDF, escolha "Salvar como PDF" como destino na janela que abrir.</p>
+  </form>
+</main>
+
+<script>
+/* ---------- 1. MÁSCARAS: deixam só os dígitos e inserem a pontuação ---------- */
+const so = v => v.replace(/\D/g, '');
+const mascaras = {
+  cpf:  v => so(v).slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'),
+  tel:  v => { v = so(v).slice(0,11);
+               return v.length > 10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3')
+                                    : v.replace(/(\d{2})(\d{0,4})(\d{0,4})/,(m,a,b,c)=> a+(a.length==2?') ':'')+b+(c?'-'+c:'')).replace(/^(\d)/,'($1'); },
+  cep:  v => so(v).slice(0,8).replace(/(\d{5})(\d)/,'$1-$2'),
+  data: v => so(v).slice(0,8).replace(/(\d{2})(\d)/,'$1/$2').replace(/(\d{2})(\d)/,'$1/$2'),
+  num:  v => so(v).slice(0,6),
+  uf:   v => v.replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,2),
+  nome: v => v.replace(/[^\p{L}\s'-]/gu,'').replace(/\s{2,}/g,' ').replace(/^\s/,''),   // só letras, espaço, ' e -
+  cdi:  v => v.replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,15),
+  mes:  v => so(v).slice(0,6).replace(/(\d{2})(\d)/,'$1/$2')
+};
+
+/* ---------- 2. VALIDAÇÕES: devolvem '' se estiver ok, ou a mensagem de erro ---------- */
+function cpfValido(v){                       // cálculo dos 2 dígitos verificadores
+  v = so(v);
+  if (v.length !== 11 || /^(\d)\1+$/.test(v)) return false;
+  for (let t = 9; t < 11; t++){
+    let soma = 0;
+    for (let i = 0; i < t; i++) soma += v[i] * (t + 1 - i);
+    if ((soma * 10 % 11) % 10 !== +v[t]) return false;
+  }
+  return true;
+}
+function dataValida(v){
+  const [d,m,a] = v.split('/').map(Number);
+  const dt = new Date(a, m-1, d);
+  return v.length === 10 && dt.getFullYear() === a && dt.getMonth() === m-1 && dt.getDate() === d
+         && a > 1900 && dt <= new Date();
+}
+const validar = {
+  nome:  v => v.trim().split(/\s+/).filter(p => p.length > 1).length >= 2 ? '' : 'Digite nome e sobrenome.',
+  data:  v => dataValida(v) ? '' : 'Data inválida. Use dd/mm/aaaa.',
+  cpf:   v => cpfValido(v) ? '' : 'CPF inválido.',
+  tel:   v => [10,11].includes(so(v).length) ? '' : 'Telefone incompleto, com DDD.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'E-mail inválido.',
+  cep:   v => so(v).length === 8 ? '' : 'CEP deve ter 8 dígitos.',
+  uf:    v => v.length === 2 ? '' : 'Use 2 letras (ex.: RJ).',
+  mes:   v => /^(0[1-9]|1[0-2])\/\d{4}$/.test(v) ? '' : 'Use mm/aaaa.',
+  mesop: v => !v || /^(0[1-9]|1[0-2])\/\d{4}$/.test(v) ? '' : 'Use mm/aaaa.',
+  obrig: v => v.trim() ? '' : 'Campo obrigatório.'
+};
+function checar(el){
+  const regra = validar[el.dataset.v]; if (!regra) return true;
+  const erro = regra(el.value);
+  el.classList.toggle('bad', !!erro); el.classList.toggle('ok', !erro);
+  el.nextElementSibling.textContent = erro;
+  return !erro;
+}
+
+/* ---------- 3. LIGA TUDO AOS CAMPOS ---------- */
+/* "Delegação de eventos": ouvem o documento todo, então valem também para campos criados depois pelo botão + */
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.m) el.value = mascaras[el.dataset.m](el.value);
+  if (el.tagName === 'TEXTAREA') { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+});
+document.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.v) checar(e.target); });
+document.addEventListener('input', () => atualizaAdd());
+document.addEventListener('change', () => atualizaAdd());
+
+/* Preenche rua, bairro e cidade pelo CEP (precisa de internet; se falhar, digite à mão) */
+document.getElementById('cep').addEventListener('input', async e => {
+  if (so(e.target.value).length !== 8) return;
+  try {
+    const r = await fetch('https://viacep.com.br/ws/' + so(e.target.value) + '/json/');
+    const d = await r.json();
+    if (d.erro) return;
+    rua.value = d.logradouro; bairro.value = d.bairro; cidade.value = d.localidade; uf.value = d.uf;
+    [rua, bairro, cidade, uf].forEach(checar);
+  } catch (_) {}
+});
+
+/* ---------- 3b. CONHECIMENTOS: a lista é montada por JS para ser fácil de editar ---------- */
+const ferramentas = ['Excel','Word','PowerPoint','Power BI','Teams'];
+const opcoes = '<option value="">Não tenho</option>' + ['Básico','Intermediário','Avançado'].map(n => `<option>${n}</option>`).join('');
+const skills = document.getElementById('skills');
+skills.innerHTML = ferramentas.map((f,i) => `<div class="sk"><label for="sk${i}">${f}</label><select id="sk${i}">${opcoes}</select></div>`).join('');
+
+/* "Outra ferramenta": começa com 1 linha; o botão + cria mais (até 6), lado a lado nas 2 colunas */
+const addOutra = document.getElementById('add-outra');
+/* Os botões + só ficam ativos quando tudo o que já foi adicionado está preenchido */
+function atualizaAdd(){
+  const outras = [...skills.querySelectorAll('.outra')];
+  const outrasOk = outras.every(o => o.querySelector('input').value.trim() && o.querySelector('select').value);
+  addOutra.disabled = !outrasOk || outras.length >= 6;
+  document.getElementById('dica-outra').textContent = outras.length >= 6 ? 'Limite de 6 atingido.' : outrasOk ? '' : 'Preencha a ferramenta e o nível para adicionar outra.';
+  const expOk = [...exps.querySelectorAll('.exp')].every(e => {
+    const [emp, cargo, ini, fim] = e.querySelectorAll('input');
+    return emp.value.trim() && cargo.value.trim() && !validar.mes(ini.value) && !validar.mesop(fim.value);
+  });
+  addExp.disabled = !expOk;
+  document.getElementById('dica-exp').textContent = expOk ? '' : 'Preencha empresa, cargo e início para adicionar outra.';
+}
+function novaOutra(removivel){
+  const d = document.createElement('div'); d.className = 'sk outra';
+  d.innerHTML = `<input placeholder="Outra ferramenta" maxlength="30" aria-label="Outra ferramenta"><select aria-label="Nível da outra ferramenta">${opcoes}</select>` +
+    (removivel ? '<button type="button" class="mini x" aria-label="Remover" title="Remover">×</button>' : '<span></span>');
+  if (removivel) d.querySelector('button').onclick = () => { d.remove(); atualizaAdd(); };
+  skills.appendChild(d);
+}
+novaOutra(false);
+addOutra.onclick = () => { novaOutra(true); atualizaAdd(); skills.lastChild.querySelector('input').focus(); };
+
+/* Experiência profissional: opcional, cada clique em + cria um bloco novo */
+const exps = document.getElementById('exps'), addExp = document.getElementById('add-exp'); let nExp = 0;
+addExp.onclick = () => {
+  const n = ++nExp, d = document.createElement('div'); d.className = 'exp';
+  d.innerHTML = `<div class="grid">
+    <div class="h"><label for="e${n}a" class="req">Empresa</label><input id="e${n}a" data-v="obrig"><span class="msg"></span></div>
+    <div class="h"><label for="e${n}b" class="req">Cargo ou função</label><input id="e${n}b" data-v="obrig"><span class="msg"></span></div>
+    <div class="h"><label for="e${n}c" class="req">Início</label><input id="e${n}c" inputmode="numeric" placeholder="mm/aaaa" data-m="mes" data-v="mes"><span class="msg"></span></div>
+    <div class="h"><label for="e${n}d">Fim (vazio se atual)</label><input id="e${n}d" inputmode="numeric" placeholder="mm/aaaa" data-m="mes" data-v="mesop"><span class="msg"></span></div>
+    <div class="f"><label for="e${n}e">O que você fazia</label><textarea id="e${n}e" rows="3" maxlength="400"></textarea></div>
+  </div><div class="exp-btns"><button type="button" class="mini x">Remover experiência</button></div>`;
+  d.querySelector('.x').onclick = () => { d.remove(); atualizaAdd(); };
+  exps.appendChild(d); atualizaAdd(); d.querySelector('input').focus();
+};
+atualizaAdd();
+
+/* ---------- 4. PDF: usa a impressão do navegador com estilos próprios (@media print) ---------- */
+document.getElementById('pdf').addEventListener('click', () => {
+  // experiências totalmente vazias são ignoradas (não validam nem saem no PDF)
+  document.querySelectorAll('.exp').forEach(e => e.classList.toggle('vazio', ![...e.querySelectorAll('input,textarea')].some(i => i.value.trim())));
+  const campos = [...document.querySelectorAll('input[data-v]')].filter(el => !el.closest('.exp.vazio'));
+  const ok = campos.map(checar).every(Boolean);        // roda todas, sem parar na primeira
+  const vagas = [...document.querySelectorAll('input[name=vaga]:checked')].map(c => c.value);
+  document.getElementById('msg-vaga').textContent = vagas.length ? '' : 'Escolha uma vaga.';
+  if (!ok || !vagas.length) { (document.querySelector('.bad') || document.querySelector('input[name=vaga]')).focus(); return; }
+  document.getElementById('fs-exp').classList.toggle('vazio', !document.querySelector('.exp:not(.vazio)'));
+  // no PDF, esconde as ferramentas marcadas como "Não tenho"
+  document.querySelectorAll('.sk').forEach(r => {
+    const txt = r.querySelector('input'), sel = r.querySelector('select');
+    r.classList.toggle('vazio', !sel.value || (txt && !txt.value.trim()));
+    r.dataset.nivel = sel.selectedOptions[0].text;          // o CSS de impressão lê estes dois atributos
+    if (txt) r.dataset.nome = txt.value.trim();
+  });
+  document.getElementById('data-emissao').textContent = 'Gerado em ' + new Date().toLocaleDateString('pt-BR');
+  const antes = document.title;
+  document.title = 'Ficha - ' + nome.value.trim() + ' - ' + vagas.join(', ');   // vira o nome do arquivo PDF
+  window.addEventListener('afterprint', () => document.title = antes, { once: true });
+  window.print();
+});
+
+document.getElementById('limpar').addEventListener('click', () => {
+  document.getElementById('ficha').reset();
+  [...skills.querySelectorAll('.outra')].slice(1).forEach(o => o.remove()); exps.innerHTML = ''; atualizaAdd();
+  document.querySelectorAll('.bad,.ok').forEach(el => el.classList.remove('bad','ok'));
+  document.querySelectorAll('.msg').forEach(m => m.textContent = '');
+});
+
+/* ---------- 4b. ENTER = próximo campo ----------
+   Só pula entre campos (texto, lista, escolha da vaga). Nunca foca nem aciona os botões "+" ou "Remover". */
+document.getElementById('ficha').addEventListener('submit', e => e.preventDefault());   // nada de enviar o formulário
+document.addEventListener('keydown', e => {
+  const el = e.target;
+  if (e.key !== 'Enter' || e.isComposing || !el.matches('#ficha input, #ficha select')) return;   // textarea e botões ficam como estão
+  e.preventDefault();
+  const campos = [...document.querySelectorAll('#ficha input, #ficha select, #ficha textarea')]
+    .filter(c => !c.disabled && c.offsetParent !== null)
+    .filter(c => c.type !== 'radio' || c === document.querySelector(`input[name="${c.name}"]`));   // grupo de radios conta como 1 campo
+  let i = campos.indexOf(el);
+  if (i < 0) i = campos.findIndex(c => c.type === 'radio' && c.name === el.name);
+  if (campos[i + 1]) campos[i + 1].focus();
+});
+
+/* ---------- 5. MODO ESCURO: troca o atributo data-theme; o CSS redefine as cores ---------- */
+const raiz = document.documentElement, btnTema = document.getElementById('tema');
+const rotulo = () => btnTema.textContent = raiz.dataset.theme === 'dark' ? '☀ Modo claro' : '☾ Modo escuro';
+rotulo();
+btnTema.onclick = () => {
+  raiz.dataset.theme = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+  rotulo();
+  try { localStorage.setItem('tema', raiz.dataset.theme); } catch (e) {}
+};
+</script>
+</body>
+</html>
